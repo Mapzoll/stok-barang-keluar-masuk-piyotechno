@@ -25,11 +25,11 @@ Aplikasi web sederhana (PHP + MySQL) untuk mencatat stok barang masuk dan keluar
 
 ## Struktur
 | File | Fungsi |
-| `database_barang.sql` | Membuat database dan tabel |
-| `php/koneksi.php` | Koneksi database + fungsi bantu |
-| `php/sidebar.php`, `footer.php` | Kerangka halaman |
-| `php/index.php` | Dashboard |
-| `php/barang.php` | Data barang |
-| `php/masuk.php` | Barang masuk |
-| `php/keluar.php` | Barang keluar |
-| `php/style.css` | Tema warna |
+- | `database_barang.sql` | Membuat database dan tabel |
+- | `php/koneksi.php` | Koneksi database + fungsi bantu |
+- | `php/sidebar.php`, `footer.php` | Kerangka halaman |
+- | `php/index.php` | Dashboard |
+- | `php/barang.php` | Data barang |
+- | `php/masuk.php` | Barang masuk |
+- | `php/keluar.php` | Barang keluar |
+- | `php/style.css` | Tema warna |
