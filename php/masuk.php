@@ -1,5 +1,4 @@
 ﻿<?php
-// Barang masuk: stok bertambah
 include 'koneksi.php';
 /** @var mysqli $conn dari koneksi.php */
 
@@ -13,10 +12,8 @@ if (isset($_POST['simpan'])) {
         pindah('masuk.php', 'Jumlah harus minimal 1.', 'danger');
     }
 
-    // 1. Catat riwayat
     jalankan($conn, "INSERT INTO tb_masuk (id_barang, tanggal_masuk, qty_masuk, keterangan) VALUES (?, ?, ?, ?)",
              "isis", [$id_barang, $tanggal, $qty, $keterangan]);
-    // 2. Tambah stok
     jalankan($conn, "UPDATE tb_barang SET stok = stok + ? WHERE id_barang = ?", "ii", [$qty, $id_barang]);
 
     pindah('masuk.php', 'Barang masuk berhasil dicatat.');
@@ -57,7 +54,6 @@ include 'sidebar.php';
     </div>
 </div>
 
-<!-- Form input barang masuk -->
 <div class="modal fade" id="modalMasuk" tabindex="-1">
     <div class="modal-dialog">
         <form method="post" class="modal-content">

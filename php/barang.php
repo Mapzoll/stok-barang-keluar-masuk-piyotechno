@@ -1,9 +1,7 @@
 ﻿<?php
-// Data barang: tambah, edit, hapus
 include 'koneksi.php';
 /** @var mysqli $conn dari koneksi.php */
 
-// ---------- TAMBAH ----------
 if (isset($_POST['tambah'])) {
     $cek = ambil($conn, "SELECT id_barang FROM tb_barang WHERE kode_barang = ?", "s", [$_POST['kode']]);
 
@@ -11,22 +9,19 @@ if (isset($_POST['tambah'])) {
         pindah('barang.php', 'Kode barang sudah dipakai!', 'danger');
     }
     jalankan($conn, "INSERT INTO tb_barang (kode_barang, nama_barang, satuan) VALUES (?, ?, ?)",
-             "sss", [$_POST['kode'], $_POST['nama'], $_POST['satuan']]);
+            "sss", [$_POST['kode'], $_POST['nama'], $_POST['satuan']]);
     pindah('barang.php', 'Barang berhasil ditambah.');
 }
 
-// ---------- EDIT ----------
 if (isset($_POST['edit'])) {
     jalankan($conn, "UPDATE tb_barang SET nama_barang = ?, satuan = ? WHERE id_barang = ?",
-             "ssi", [$_POST['nama'], $_POST['satuan'], $_POST['id']]);
+            "ssi", [$_POST['nama'], $_POST['satuan'], $_POST['id']]);
     pindah('barang.php', 'Barang berhasil diubah.');
 }
 
-// ---------- HAPUS ----------
 if (isset($_GET['hapus'])) {
     $id = (int) $_GET['hapus'];
 
-    // Barang yang sudah punya riwayat tidak boleh dihapus
     $pakai_masuk  = mysqli_num_rows(ambil($conn, "SELECT 1 FROM tb_masuk WHERE id_barang = ?", "i", [$id]));
     $pakai_keluar = mysqli_num_rows(ambil($conn, "SELECT 1 FROM tb_keluar WHERE id_barang = ?", "i", [$id]));
 
@@ -37,7 +32,6 @@ if (isset($_GET['hapus'])) {
     pindah('barang.php', 'Barang berhasil dihapus.');
 }
 
-// ---------- TAMPIL ----------
 $daftar = mysqli_query($conn, "SELECT * FROM tb_barang ORDER BY nama_barang");
 
 $halaman = 'barang';
@@ -66,7 +60,7 @@ include 'sidebar.php';
                     <td>
                         <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#modalEdit<?= $b['id_barang'] ?>">Edit</button>
                         <a href="barang.php?hapus=<?= $b['id_barang'] ?>" class="btn btn-sm btn-danger"
-                           onclick="return confirm('Hapus barang ini?')">Hapus</a>
+                        onclick="return confirm('Hapus barang ini?')">Hapus</a>
                     </td>
                 </tr>
                 <?php } ?>
@@ -75,8 +69,7 @@ include 'sidebar.php';
     </div>
 </div>
 
-<!-- Form edit: satu per barang, ditaruh DI LUAR tabel -->
-<?php mysqli_data_seek($daftar, 0); // ulang dari baris pertama ?>
+<?php mysqli_data_seek($daftar, 0); ?>
 <?php while ($b = mysqli_fetch_assoc($daftar)) { ?>
 <div class="modal fade" id="modalEdit<?= $b['id_barang'] ?>" tabindex="-1">
     <div class="modal-dialog">
@@ -98,7 +91,6 @@ include 'sidebar.php';
 </div>
 <?php } ?>
 
-<!-- Form tambah barang -->
 <div class="modal fade" id="modalTambah" tabindex="-1">
     <div class="modal-dialog">
         <form method="post" class="modal-content">

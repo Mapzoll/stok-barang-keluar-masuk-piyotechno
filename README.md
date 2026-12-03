@@ -25,7 +25,6 @@ Aplikasi web sederhana (PHP + MySQL) untuk mencatat stok barang masuk dan keluar
 
 ## Struktur
 | File | Fungsi |
-|---|---|
 | `database_barang.sql` | Membuat database dan tabel |
 | `php/koneksi.php` | Koneksi database + fungsi bantu |
 | `php/sidebar.php`, `footer.php` | Kerangka halaman |

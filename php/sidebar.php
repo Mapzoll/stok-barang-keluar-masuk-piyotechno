@@ -1,8 +1,7 @@
 ﻿<?php
 /** @var string $halaman diisi dari halaman yang memanggil */
-// Bagian atas halaman + menu samping (dipakai semua halaman)
-// Sebelum include, isi dulu: $halaman = 'index' / 'barang' / 'masuk' / 'keluar'
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,7 +14,6 @@
 <body>
 <div class="container-fluid">
     <div class="row">
-        <!-- Menu samping -->
         <div class="col-md-2 sidebar p-3">
             <div class="logo text-center mb-4">Piyo<span>Techno</span></div>
             <a href="index.php"  class="<?= $halaman == 'index'  ? 'active' : '' ?>"><i class="bi bi-house-door"></i> Dashboard</a>
@@ -24,7 +22,6 @@
             <a href="keluar.php" class="<?= $halaman == 'keluar' ? 'active' : '' ?>"><i class="bi bi-box-arrow-right"></i> Barang Keluar</a>
         </div>
 
-        <!-- Isi halaman -->
         <div class="col-md-10 p-4">
             <?php if (isset($_GET['pesan'])) { ?>
                 <div class="alert alert-<?= $_GET['tipe'] == 'danger' ? 'danger' : 'success' ?>">

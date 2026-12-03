@@ -1,5 +1,4 @@
 ﻿<?php
-// Barang keluar: stok berkurang (dicek dulu agar tidak minus)
 include 'koneksi.php';
 /** @var mysqli $conn dari koneksi.php */
 
@@ -9,7 +8,6 @@ if (isset($_POST['simpan'])) {
     $qty       = (int) $_POST['qty'];
     $penerima  = $_POST['penerima'];
 
-    // Cek stok barang yang dipilih
     $data = mysqli_fetch_assoc(ambil($conn, "SELECT stok FROM tb_barang WHERE id_barang = ?", "i", [$id_barang]));
 
     if ($qty < 1) {
@@ -20,9 +18,8 @@ if (isset($_POST['simpan'])) {
         pindah('keluar.php', "Gagal! Jumlah keluar ($qty) melebihi stok tersedia ({$data['stok']}).", 'danger');
     }
 
-    // Stok cukup: catat riwayat lalu kurangi stok
     jalankan($conn, "INSERT INTO tb_keluar (id_barang, tanggal_keluar, qty_keluar, penerima) VALUES (?, ?, ?, ?)",
-             "isis", [$id_barang, $tanggal, $qty, $penerima]);
+            "isis", [$id_barang, $tanggal, $qty, $penerima]);
     jalankan($conn, "UPDATE tb_barang SET stok = stok - ? WHERE id_barang = ?", "ii", [$qty, $id_barang]);
 
     pindah('keluar.php', 'Barang keluar berhasil dicatat.');
@@ -63,7 +60,6 @@ include 'sidebar.php';
     </div>
 </div>
 
-<!-- Form input barang keluar -->
 <div class="modal fade" id="modalKeluar" tabindex="-1">
     <div class="modal-dialog">
         <form method="post" class="modal-content">
