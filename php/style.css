@@ -1,0 +1,16 @@
+/* Tema PiyoTechno: ungu */
+body { font-family: 'Inter', sans-serif; background-color: #f8f5ff; }
+
+.sidebar { min-height: 100vh; background-color: #ffffff; border-right: 1px solid #e9e0ff; }
+.sidebar a { color: #4b5563; text-decoration: none; padding: 10px; display: block; border-radius: 8px; margin-bottom: 5px; }
+.sidebar a:hover, .sidebar a.active { background-color: #7c3aed; color: #fff; }
+
+.logo { font-weight: 700; font-size: 1.4rem; color: #111827; }
+.logo span { color: #7c3aed; }
+
+.card { border: 0; border-radius: 12px; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.1); }
+
+.btn-ungu { background-color: #7c3aed; color: #fff; }
+.btn-ungu:hover { background-color: #6d28d9; color: #fff; }
+
+.table thead { background-color: #7c3aed; color: #fff; }
